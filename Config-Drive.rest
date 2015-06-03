@@ -87,41 +87,41 @@ To support also the new approach for network configuration you have to
 create a new file ``network_info.json`` on the same folders as the metadata
 file, with this content::
 
-{
-"links": [
-    {
-        "id": "NIC",
-        "type": "phy",
-        "ethernet_mac_address": "$MAC",
-        "mtu":1500
-    }
-],
-"networks": [
-    {
-        "id": "publicnet-ipv",
-        "type": "ipv4",
-        "link": "NIC",
-        "ip_address": "IPADDRESS",
-        "netmask": "IPNETMASK",
-        "dns_nameservers": [
-            "NAMESERVER"
-        ],
-        "routes": [
+        {
+        "links": [
             {
-                "network": "0.0.0.0",
-                "netmask": "0.0.0.0",
-                "gateway": "IPGATEWAY"
+                "id": "NIC",
+                "type": "phy",
+                "ethernet_mac_address": "$MAC",
+                "mtu":1500
+            }
+        ],
+        "networks": [
+            {
+                "id": "publicnet-ipv",
+                "type": "ipv4",
+                "link": "NIC",
+                "ip_address": "IPADDRESS",
+                "netmask": "IPNETMASK",
+                "dns_nameservers": [
+                    "NAMESERVER"
+                ],
+                "routes": [
+                    {
+                        "network": "0.0.0.0",
+                        "netmask": "0.0.0.0",
+                        "gateway": "IPGATEWAY"
+                    }
+                ]
+            }
+        ],
+        "services": [
+            {
+                "type": "dns",
+                "address": "NAMESERVER"
             }
         ]
-    }
-],
-"services": [
-    {
-        "type": "dns",
-        "address": "NAMESERVER"
-    }
-]
-}
+        }
 
 Coming back to a Cloud-Init configuration, we can assume that we have an
 image with Cloud-Init support (remember, de facto standard tool), so 
