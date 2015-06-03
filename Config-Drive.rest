@@ -25,12 +25,12 @@ Config-Drive
   while typical metadata would include server name, instance id, display name
   and other cloud specific details.
 
+Ok, coming back to our use cases, Ironic needs a Cloud-Config structure which is
+going to make available to the deployed image on the baremetal server using
+a Cloud-Drive partition. Of course, the image needs Cloud-Init support, that
+means, it has to run Cloud-Init on the booting process.
 
-
-
-
-
-Let's create manually those configuration files::
+First, let's create manually that Cloud-Init configuration for OpenStack::
 
   # Create a temp folder structure
   mkdir -p /tmp/$NAME/openstack/latest /tmp/$NAME/openstack/content /tmp/$NAME/openstack/2012-08-10
@@ -68,10 +68,13 @@ Let's create manually those configuration files::
   EOF
 
 As you can see the Cloud-Init configuration is not difficult to understand, it 
-is a ``meta_data.json`` which references other files to inject, in this example 
-the ``/etc/network/interfaces`` file. You can add more files in the same way.
+is a ``meta_data.json`` with all the metadata and also with references to other 
+files to inject, in this example the ``/etc/network/interfaces`` file. You 
+can add more files in the same way.
+
 Note that is really specific Ubuntu configuration, to avoid that, the community 
-is working on an abstraction layer.
+is working on an abstraction layer called  For this new approach, you
+
 
 Currently the community is working on a way to define the network information
 (and much more) in an agnostic way, not depending on the distribution:
