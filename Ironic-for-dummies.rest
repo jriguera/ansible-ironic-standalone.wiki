@@ -51,7 +51,7 @@ MySQL
   just for testing purposes, it is hight advisable to setup an database server 
   as MySQL.
 
-.. image:: deployment_architecture.png
+.. image:: https://github.com/jriguera/ansible-ironic-standalone/blob/master/doc/deployment_architecture.png
 
 Ironic can make use of other OpenStack components like *keystone* (Identity) 
 to control authority of the clients and allow/deny the use of the API, 
@@ -69,4 +69,3 @@ not make use of those componentes because, it assumes:
 * The images are saved on the Ironic server, on local disk, and are available to
   other servers by HTTP when using Ironic Python Agent driver (IPA) or by TFTP 
   when using PXE with the default driver (by Ironic-Conductor).
-
