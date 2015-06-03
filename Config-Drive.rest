@@ -25,12 +25,15 @@ Config-Drive
   while typical metadata would include server name, instance id, display name
   and other cloud specific details.
 
-Ok, coming back to our use cases, Ironic needs a Cloud-Config structure which is
-going to make available to the deployed image on the baremetal server using
-a Cloud-Drive partition. Of course, the image needs Cloud-Init support, that
-means, it has to run Cloud-Init on the booting process.
+Ok, coming back to our use cases, Ironic can read a Cloud-Config structure which 
+is going to make available on the baremetal server using a Cloud-Drive partition. 
+Of course, the image needs Cloud-Init support meaning that it has to run 
+Cloud-Init on the booting process [1].
 
-First, let's create manually that Cloud-Init configuration for OpenStack::
+First of all, let's see how to create manually a Cloud-Init configuration for 
+OpenStack based on http://docs.openstack.org/user-guide/cli_config_drive.html .
+Ironic-client does not need to have a ISO file, a folder with all the files is
+enough, those are the minimun files for a standard Ubuntu/Debian image::
 
   # Create a temp folder structure
   mkdir -p /tmp/$NAME/openstack/latest /tmp/$NAME/openstack/content /tmp/$NAME/openstack/2012-08-10
@@ -62,7 +65,7 @@ First, let's create manually that Cloud-Init configuration for OpenStack::
 
   auto eth0
   iface eth0 inet static
-  address 10.0.100.10        # < FINAL IP of the node
+  address 10.0.100.10        # <-- FINAL IP
   netmask 255.255.255.0
   gateway 10.0.100.1
   EOF
@@ -72,18 +75,66 @@ is a ``meta_data.json`` with all the metadata and also with references to other
 files to inject, in this example the ``/etc/network/interfaces`` file. You 
 can add more files in the same way.
 
-Note that is really specific Ubuntu configuration, to avoid that, the community 
-is working on an abstraction layer called  For this new approach, you
+But, wait ... we are talking about Cloud-Init, but strictly speaking, Ironic
+does not need Cloud-Init. It is using the approach of a Config-Drive partition 
+because Cloud-Init is becoming a de facto standard for Cloud-Operating 
+systems and people are using the same images to deploy on EC2, OpenStack and
+VMs. In fact, to avoid that dependency with Cloud-Init people are working on
+an agnostic way to define the network configuration [2] (https://review.openstack.org/#/c/167003)
+based on `Glean <https://github.com/openstack-infra/glean>`_
 
+To support also the new approach for network configuration you have to 
+create a new file ``network_info.json`` on the same folders as the metadata
+file, with this content::
 
-Currently the community is working on a way to define the network information
-(and much more) in an agnostic way, not depending on the distribution:
+{
+"links": [
+    {
+        "id": "NIC",
+        "type": "phy",
+        "ethernet_mac_address": "$MAC",
+        "mtu":1500
+    }
+],
+"networks": [
+    {
+        "id": "publicnet-ipv",
+        "type": "ipv4",
+        "link": "NIC",
+        "ip_address": "IPADDRESS",
+        "netmask": "IPNETMASK",
+        "dns_nameservers": [
+            "NAMESERVER"
+        ],
+        "routes": [
+            {
+                "network": "0.0.0.0",
+                "netmask": "0.0.0.0",
+                "gateway": "IPGATEWAY"
+            }
+        ]
+    }
+],
+"services": [
+    {
+        "type": "dns",
+        "address": "NAMESERVER"
+    }
+]
+}
 
-Another interesting point is you can create a ``user_data`` file (next to 
+Coming back to a Cloud-Init configuration, we can assume that we have an
+image with Cloud-Init support (remember, de facto standard tool), so 
+another interesting point is you can create a ``user_data`` file (next to 
 ``meta_data.json``, in both folders) and define a complete Cloud-Init 
 configuration by using:
 
  * Shell script (starts with #!)
  * `Cloud config file <http://cloudinit.readthedocs.org/en/latest/topics/examples.html>`_ (starts with #cloud-config)
+
+That means, that you do not need to create such files with network settings,
+neither use ``network_info.json`` because is not depending on which 
+distributions are supported by Glean, since nowadays Cloud-Init has support
+on distributions like `Coreos <https://coreos.com/docs/cluster-management/setup/cloudinit-cloud-config>`_ , `Windows <http://www.cloudbase.it/cloud-init-for-windows-instances>`_ ...
 
 More information about Cloud-Init here: http://cloudinit.readthedocs.org/en/latest/
