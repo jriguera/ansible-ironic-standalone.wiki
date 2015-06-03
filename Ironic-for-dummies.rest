@@ -1,5 +1,5 @@
-Ironic for dummies
-==================
+Introduction
+------------
 
 This guide is focused on Ironic as standalone service to deploy baremetal 
 servers. It describes how it works and if you think that something is 
