@@ -85,8 +85,9 @@ Operation
  
 Let's see how to use the *pxe_ipmitool* driver to deploy a new baremetal
 server. First of all, we have to define it by choosing a name and by
-defining the IPMI settings::
+defining the IPMI settings
 
+.. code-block::
         # UUID of the chassis defined above
         CHASSIS=1eb3951f-2406-4cf1-b4a1-115e90a65480
         # Name of the new server
