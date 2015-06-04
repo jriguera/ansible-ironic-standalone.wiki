@@ -78,8 +78,8 @@ an Ubuntu qcow2 image ready to deploy on a baremetal server using
             abrt-data,bash-history,blkid-tab,crash-data,cron-spool,dhcp-client-state, \
             dhcp-server-state,flag-reconfiguration,hostname,logfiles,machine-id, \
             mail-spool,net-hostname,net-hwaddr,pacct-log,package-manager-cache, \
-            pam-data,random-seed,ssh-hostkeys,ssh-userdir,tmp-files,udev-persistent-net, \
-            user-account,utmp \
+            pam-data,random-seed,ssh-hostkeys,ssh-userdir,tmp-files, \
+            udev-persistent-net,user-account,utmp \
             -d trusty
 
         # Undefine the libvirt domain and done!
