@@ -1,11 +1,11 @@
 **pxe-ipmitool** is the default driver. It uses IPMI to control the power state 
-of the baremetal server, first of all, it issues the baremetal server to re-boot
-using PXE network. Then it creates the PXE configuration for the PXE server (in
-this case for Dnsmasq) on *ironic_pxe_tftp_root* folder. After those steps 
+of the baremetal servers, first of all, it issues the baremetal server to re-boot
+using PXE network, then it creates the PXE configuration on the PXE server (in
+this case Dnsmasq) on the *ironic_pxe_tftp_root* folder. After these steps 
 Ironic keeps waiting for the server to boot up and run the ramdisk image ...
 To sum up:
 
-1. Ironic reboots the server by issuing ipmi commands (using ipmitool) 
+1. Ironic reboots the server by issuing IPMI commands (using ipmitool) 
    to boot from the network using PXE.
 2. It creates the PXE boot configuration for the target baremetal server on 
    the Ironic-Conductor host: ramdisk, kernel and other boot parameters, using 
@@ -32,13 +32,13 @@ The diagram below illustrates the process:
 
 ![Ironic pxe deploy sequence](https://github.com/jriguera/ansible-ironic-standalone/blob/master/doc/ironic-sequence-pxe-deploy.png)
 
-There are some limitations on that way:
+This driver has some limitations:
 
 * It is not able to create complex disk partitions. The partition scheme is 
   hardcoded in the driver. There are some parameters to control the size or
   which partitions to create (for example, ephemeral partitions). It is not 
   possible to setup LVM/Sofware-RAID, although that is out of the Ironic scope.
-* It has problems to deploy whole image files on the baremetal server. For
+* It has problems to deploy whole image files on the baremetal host. For
   example, if the image is for a whole disk, it cannot find out the UUID of
   the root device to setup PXE to boot from that device. 
 * The host running Ironic-Conductor has to have installed all the needed 
@@ -61,13 +61,12 @@ for example, to create a new Ubuntu image with Config-Drive support, just type:
 Note the variable *DIB_CLOUD_INIT_DATASOURCES* which issues ``disk-image-create``
 to include the Config-Drive provider of Cloud-Init. Also, note all the 
 parameters of the program: ``ubuntu``, ``baremetal``, ``dhcp-all-interfaces``;
-those are known as *elements* and you can include a lot of them, have a look 
-here https://github.com/openstack/diskimage-builder/tree/master/elements
-Of course, there are some elements mutually exclusive, for example ``ubuntu`` 
-vs ``centos7``. Element ``baremetal`` is needed to get the ramdisk and kernel 
-files that Ironic needs to boot the image once it is installed, so 3 files will 
-appear after run the command: the image ``ubuntu.qcow2``, the kernel ``ubuntu.vmlinuz`` 
-and the ramdisk ``ubuntu.initrd``.
+those are known as [*elements*](https://github.com/openstack/diskimage-builder/tree/master/elements)
+and you can include a lot of them. Of course, there are some elements mutually 
+exclusive, for example ``ubuntu`` vs ``centos7``. Element ``baremetal`` is 
+needed to get the ramdisk and kernel files that Ironic needs to boot the image 
+once it is installed, so 3 files will appear after run the command: the image 
+``ubuntu.qcow2``, the kernel ``ubuntu.vmlinuz`` and the ramdisk ``ubuntu.initrd``.
 
 In the same way, to create a deploy ramdisk image, just type:
 
@@ -196,14 +195,16 @@ supports that, you can define the UDP port using *ipmi_terminal_port* and by
 issuing a command you could get a link to see the remote console (in the
 current implementation it uses internally ``shellinabox`` program).
 
-At this time we have to provide the node provisioning configuration by using
-Config-Drive provider for Cloud-Init. The Ironic client needs a parameter 
+At this time you have to provide to the node the provisioning configuration by 
+using Config-Drive provider for Cloud-Init. The Ironic client needs a parameter 
 pointing to a folder with all Cloud-Drive structure, then it will pack those 
 files and write them in the step 5 (after creating the partitions and dump the 
-final image on the baremetal server).
+final image on the baremetal host). Have a look here 
+https://github.com/jriguera/ansible-ironic-standalone/wiki/Creating-Images-Manually
+to see how to create the Config-Drive.
 
 Ironic will assume that the image is not a whole disk image 
-'is_whole_disk_image == False' (property on *driver_internal_info*) because 
+``'is_whole_disk_image == False'`` (property on *driver_internal_info*) because 
 there are a kernel and a ramdisk parameters defined. That is not a problem, 
 because the images were created using the Image building tools for OpenStack and 
 those are not whole disk images. If you want to deploy whole disk images, is
