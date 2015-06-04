@@ -1,4 +1,3 @@
-
 This is a quick guide about how to create images manually instead of 
 using https://github.com/openstack/diskimage-builder . The reasons
 for not to use the automatic tools for image creation are:
@@ -11,6 +10,10 @@ for not to use the automatic tools for image creation are:
    Images.
 
 Please have a look here: http://docs.openstack.org/image-guide/content/ch_creating_images_manually.html
+
+
+Process
+-------
 
 These are all the steps you have to follow on a Ubuntu host to create 
 an Ubuntu qcow2 image ready to deploy on a baremetal server using 
@@ -97,7 +100,10 @@ an Ubuntu qcow2 image ready to deploy on a baremetal server using
         virsh undefine trusty
 
 
-Note: When the *agent_ipmitool* Ironic-Conductor drive deploys ConfigDrive 
+Keeping in mind
+---------------
+
+When the *agent_ipmitool* Ironic-Conductor drive deploys Config-Drive 
 data, `it uses this shell script to determine the last partition 
 <https://github.com/openstack/ironic-python-agent/blob/master/ironic_python_agent/shell/copy_configdrive_to_disk.sh>`_::
 
