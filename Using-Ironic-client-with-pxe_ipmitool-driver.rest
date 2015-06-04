@@ -88,6 +88,7 @@ server. First of all, we have to define it by choosing a name and by
 defining the IPMI settings
 
 .. code-block::
+   :widths: 600
         # UUID of the chassis defined above
         CHASSIS=1eb3951f-2406-4cf1-b4a1-115e90a65480
         # Name of the new server
