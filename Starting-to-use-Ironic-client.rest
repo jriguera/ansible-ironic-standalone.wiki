@@ -50,7 +50,7 @@ A chassis is a logical composition of baremetal servers and you can define and
 assign some variables to it. As we know now that the infrastruture is working 
 properly, it is time to review the Ironic object model:
 
-.. image:: ironic-model.jpg
+.. image:: https://github.com/jriguera/ansible-ironic-standalone/blob/master/doc/ironic-model.jpg
 
 There are Chassis, Nodes, Drivers and Ports. Nodes can be part of one Chassis,
 a Node has Drivers and Ports. A port is an object to associate one or more
