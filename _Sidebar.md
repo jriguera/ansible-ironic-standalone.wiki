@@ -1,6 +1,6 @@
 1. [Index](https://github.com/jriguera/ansible-ironic-standalone/wiki)
 2. [Introduction to Ironic](https://github.com/jriguera/ansible-ironic-standalone/wiki/Introduction-to-Ironic)
 3. [Ansible Implementation](https://github.com/jriguera/ansible-ironic-standalone/wiki/Ansible-Implementation)
-4. [Ironic client](https://github.com/jriguera/ansible-ironic-standalone/wiki/Starting-with-Ironic-client)
+4. [Using the Ironic client](https://github.com/jriguera/ansible-ironic-standalone/wiki/Starting-with-Ironic-client)
 5. [Using *pxe_ipmitool* Driver](https://github.com/jriguera/ansible-ironic-standalone/wiki/Using-Ironic-client-with-pxe_ipmitool-driver)
 6. [Using *agent_ipmitool* driver](https://github.com/jriguera/ansible-ironic-standalone/wiki/Using-Ironic-client-with-agent_ipmitool-driver)
