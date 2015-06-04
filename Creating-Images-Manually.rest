@@ -126,7 +126,7 @@ Ubuntu (on the *qcow2* image), in that situation Ubuntu installer creates
 a *sda1* partition for `/boot` and a extended partition *sda5* as PV for 
 the rest of the LVs/FS, this is the structure of the qcow2 image disk::
 
-        # fdisk -l /dev/nbd0
+        # fdisk -l /dev/nbd0          # <- device poiting to image.qcow2
 
         Disk /dev/nbd0: 10.7 GB, 10737418240 bytes
         255 heads, 63 sectors/track, 1305 cylinders, total 20971520 sectors
@@ -141,5 +141,5 @@ the rest of the LVs/FS, this is the structure of the qcow2 image disk::
         /dev/nbd0p5          501760    20969471    10233856   8e  Linux LVM
 
 When is image is dumped on the physical disk, `copy_configdrive_to_disk.sh 
-<https://github.com/openstack/ironic-python-agent/blob/master/ironic_python_agent/shell/copy_configdrive_to_disk.sh>`_::
+<https://github.com/openstack/ironic-python-agent/blob/master/ironic_python_agent/shell/copy_configdrive_to_disk.sh>`_
 will overwrite the partition `sda5`, so be careful.
