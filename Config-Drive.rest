@@ -92,7 +92,7 @@ because Cloud-Init is becoming a de facto standard for Cloud-Operating
 systems and people are using the same images to deploy on EC2, OpenStack and
 VMs. In fact, to avoid that dependency with Cloud-Init people are working on
 an `agnostic way to define the network configuration <https://review.openstack.org/#/c/167003>`_
-based on `Glean <https://github.com/openstack-infra/glean>`_
+based on `Glean <https://github.com/openstack-infra/glean>`_.
 
 To support also the new approach for network configuration you have to 
 create a new file ``network_info.json`` on the same folders as the metadata
