@@ -200,7 +200,7 @@ using Config-Drive provider for Cloud-Init. The Ironic client needs a parameter
 pointing to a folder with all Cloud-Drive structure, then it will pack those 
 files and write them in the step 5 (after creating the partitions and dump the 
 final image on the baremetal host). Have a look here 
-https://github.com/jriguera/ansible-ironic-standalone/wiki/Creating-Images-Manually
+https://github.com/jriguera/ansible-ironic-standalone/wiki/Cloud-Init-and-Config-Drive
 to see how to create the Config-Drive.
 
 Ironic will assume that the image is not a whole disk image 
