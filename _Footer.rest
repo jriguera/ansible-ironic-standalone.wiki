@@ -1,0 +1,1 @@
+`Ironic Standalone with Ansible <https://github.com/jriguera/ansible-ironic-standalone>`_
