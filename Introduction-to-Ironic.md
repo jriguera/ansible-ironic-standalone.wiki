@@ -13,7 +13,7 @@ Ironic Components
 
 Ironic is an OpenStack project with those components:
 
-Ironic-API
+##### Ironic-API
   The Ironic RESTful API service is used to enroll hardware that Ironic will 
   manage. A cloud administrator using an Ironic client usually registers the 
   hardware, specifying their attributes such as MAC addresses and IPMI 
@@ -21,7 +21,7 @@ Ironic-API
   exposes a list of supported drivers and the names of conductor hosts 
   servicing them.
 
-Ironic-Conductor
+##### Ironic-Conductor
   Ironic Conductor service does the bulk of the work. You can see it as a worker
   for the **Ironic-API**. It is advisable to place the conductor service on an 
   isolated host, since it is the only service that requires access to both the 
@@ -32,7 +32,7 @@ Ironic-Conductor
   commond drivers to use are **pxe_ipmitool** and the new and promissing 
   **agent_ipmitool**.
 
-RabbitMQ
+##### RabbitMQ
   All the OpenStack components need a messaging queue. AMQP is the messaging 
   technology chosen and the AMQP broker (RabbitMQ) allows all the componentes 
   communicate to one-another using Remote Procedure Calls (RPC) using a 
@@ -41,7 +41,7 @@ RabbitMQ
   server/process. The API acts as a consumer when RPC calls are 
   request/response, otherwise it acts as a publisher only.
 
-MySQL
+##### MySQL
   Most of the OpenStack components need a database to store the persistent data.
   Ironic will store all the data related to each object (node, chassis, ...). 
   That data is going to be accessed from the Conductors and API to read/write 
@@ -49,14 +49,14 @@ MySQL
   just for testing purposes, it is hight advisable to setup an database server 
   as MySQL.
 
-.. image:: https://github.com/jriguera/ansible-ironic-standalone/blob/master/doc/deployment_architecture.png
+![Ironic deployment architecture](https://github.com/jriguera/ansible-ironic-standalone/blob/master/doc/deployment_architecture.png)
 
-Ironic can make use of other OpenStack components like *keystone* (Identity) 
-to control authority of the clients and allow/deny the use of the API, 
-*glance* (Image storage) or *swift* (Object storage) to store the images to 
-use and deploy by the Conductor, *neutron* (Network) to setup the network 
-(for example the ports on the switchs) ...  This implementation does 
-not make use of those componentes because, it assumes:
+Ironic can make use of other OpenStack components like *keystone* (Identity)
+to control authority of the clients and allow/deny the use of the API,
+*glance* (Image storage) or *swift* (Object storage) to store the images to
+use and deploy by the Conductor, *neutron* (Network) to setup the network
+(for example the ports on the switches) ... This implementation does
+not make use of those components because, it assumes:
 
 * All clients are allowed to enroll/deploy/decommission servers. The user
   just need to know the URL of the Ironic-Api and provide an empty (fake) token.
