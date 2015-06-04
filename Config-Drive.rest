@@ -1,5 +1,3 @@
-Cloud-Init
-----------
 
 Cloud-Config, Config-Drive, Cloud-Init, ... wait .. what are those things?
 
@@ -29,6 +27,10 @@ Ok, coming back to our use cases, Ironic-client can read a Cloud-Config structur
 which  is going to make available on the baremetal host using a Cloud-Drive
 partition.  Of course, the image needs Cloud-Init support, that means, it has 
 to run Cloud-Init as part of the booting process ... (well, let's see).
+
+
+Cloud-Init
+----------
 
 First of all, see how to create manually a Cloud-Init configuration for 
 OpenStack based on http://docs.openstack.org/user-guide/cli_config_drive.html .
