@@ -85,51 +85,47 @@ Operation
  
 Let's see how to use the *pxe_ipmitool* driver to deploy a new baremetal
 server. First of all, we have to define it by choosing a name and by
-defining the IPMI settings:
+defining the IPMI settings::
 
-::
-   :width: 1024
-
-  # UUID of the chassis defined above
-  CHASSIS=1eb3951f-2406-4cf1-b4a1-115e90a65480
-  # Name of the new server
-  NAME=test1
-  # MAC address for PXE
-  MAC=00:25:90:8f:51:a0
-  # IPMI ip with (ADMIN/ADMIN as user/password)
-  IPMI=10.0.0.2
-  # Define the new server on the chassis using the driver pxe_ipmitool
-  ironic node-create -c $CHASSIS -n $NAME -d pxe_ipmitool \
-    -i ipmi_address=$IPMI -i ipmi_username=ADMIN -i ipmi_password=ADMIN \
-    -i deploy_kernel=file:///var/lib/ironic/images/ubuntu-deploy-ramdisk.kernel" \
-    -i deploy_ramdisk=file:///var/lib/ironic/images/ubuntu-deploy-ramdisk.initramfs
-  +--------------+-----------------------------------------------------------------------------------+
-  | Property     | Value                                                                             |
-  +--------------+-----------------------------------------------------------------------------------+
-  | uuid         | 7cefe9c2-031e-4160-b42e-6a7035a7873b                                              |
-  | driver_info  | {u'deploy_kernel': u'file:///var/lib/ironic/images/ubuntu-deploy-ramdisk.kernel', |
-  |              | u'ipmi_address': u'10.0.0.2', u'ipmi_username': u'ADMIN',                         |
-  |              | u'ipmi_password': u'******', u'deploy_ramdisk': u'file:///var/lib/ironic          |
-  |              | /images/ubuntu-deploy-ramdisk.initramfs'}                                         |
-  | extra        | {}                                                                                |
-  | driver       | pxe_ipmitool                                                                      |
-  | chassis_uuid | 1eb3951f-2406-4cf1-b4a1-115e90a65480                                              |
-  | properties   | {}                                                                                |
-  | name         | test1                                                                             |
-  +--------------+-----------------------------------------------------------------------------------+
-  # Get the UUID of the new node
-  UUID=$(ironic node-list | awk "/$NAME/ { print \$2 }")
-  # Define the port: the link between the MAC and the server
-  ironic port-create -n $UUID -a $MAC
-  +-----------+--------------------------------------+
-  | Property  | Value                                |
-  +-----------+--------------------------------------+
-  | node_uuid | 7cefe9c2-031e-4160-b42e-6a7035a7873b |
-  | extra     | {}                                   |
-  | uuid      | 324a4602-8cec-47d7-b496-241c081cbcee |
-  | address   | 00:25:90:8f:51:a0                    |
-  +-----------+--------------------------------------+
-
+        # UUID of the chassis defined above
+        CHASSIS=1eb3951f-2406-4cf1-b4a1-115e90a65480
+        # Name of the new server
+        NAME=test1
+        # MAC address for PXE
+        MAC=00:25:90:8f:51:a0
+        # IPMI ip with (ADMIN/ADMIN as user/password)
+        IPMI=10.0.0.2
+        # Define the new server on the chassis using the driver pxe_ipmitool
+        ironic node-create -c $CHASSIS -n $NAME -d pxe_ipmitool \
+        -i ipmi_address=$IPMI -i ipmi_username=ADMIN -i ipmi_password=ADMIN \
+        -i deploy_kernel=file:///var/lib/ironic/images/ubuntu-deploy-ramdisk.kernel" \
+        -i deploy_ramdisk=file:///var/lib/ironic/images/ubuntu-deploy-ramdisk.initramfs
+        +--------------+-----------------------------------------------------------------------------------+
+        | Property     | Value                                                                             |
+        +--------------+-----------------------------------------------------------------------------------+
+        | uuid         | 7cefe9c2-031e-4160-b42e-6a7035a7873b                                              |
+        | driver_info  | {u'deploy_kernel': u'file:///var/lib/ironic/images/ubuntu-deploy-ramdisk.kernel', |
+        |              | u'ipmi_address': u'10.0.0.2', u'ipmi_username': u'ADMIN',                         |
+        |              | u'ipmi_password': u'******', u'deploy_ramdisk': u'file:///var/lib/ironic          |
+        |              | /images/ubuntu-deploy-ramdisk.initramfs'}                                         |
+        | extra        | {}                                                                                |
+        | driver       | pxe_ipmitool                                                                      |
+        | chassis_uuid | 1eb3951f-2406-4cf1-b4a1-115e90a65480                                              |
+        | properties   | {}                                                                                |
+        | name         | test1                                                                             |
+        +--------------+-----------------------------------------------------------------------------------+
+        # Get the UUID of the new node
+        UUID=$(ironic node-list | awk "/$NAME/ { print \$2 }")
+        # Define the port: the link between the MAC and the server
+        ironic port-create -n $UUID -a $MAC
+        +-----------+--------------------------------------+
+        | Property  | Value                                |
+        +-----------+--------------------------------------+
+        | node_uuid | 7cefe9c2-031e-4160-b42e-6a7035a7873b |
+        | extra     | {}                                   |
+        | uuid      | 324a4602-8cec-47d7-b496-241c081cbcee |
+        | address   | 00:25:90:8f:51:a0                    |
+        +-----------+--------------------------------------+
 
 Now it's time to define the final image to install on the baremetal server::
 
