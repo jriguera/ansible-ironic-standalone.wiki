@@ -19,7 +19,7 @@ an Ubuntu qcow2 image ready to deploy on a baremetal server using
         # Check if everything is working:
         virsh -c qemu:///system list
 
-        # Main guide: http://docs.openstack.org/image-guide/content/ubuntu-image.html
+        # See: http://docs.openstack.org/image-guide/content/ubuntu-image.html
         # Download the ubuntu iso
         wget http://archive.ubuntu.com/ubuntu/dists/trusty/main/installer-amd64/current/images/netboot/mini.iso -O /tmp/mini.iso
 
