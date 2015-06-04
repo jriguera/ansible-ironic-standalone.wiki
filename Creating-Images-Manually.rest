@@ -97,6 +97,49 @@ an Ubuntu qcow2 image ready to deploy on a baremetal server using
         virsh undefine trusty
 
 
-Note: When the *agent_ipmitool* has to deploy a ConfigDrive data, `it uses this shell
-script to determine the last partition 
-<https://github.com/openstack/ironic-python-agent/blob/master/ironic_python_agent/shell/copy_configdrive_to_disk.sh>`_
+Note: When the *agent_ipmitool* Ironic-Conductor drive deploys ConfigDrive 
+data, `it uses this shell script to determine the last partition 
+<https://github.com/openstack/ironic-python-agent/blob/master/ironic_python_agent/shell/copy_configdrive_to_disk.sh>`_::
+
+
+        # Check for preexisting partition for configdrive
+        EXISTING_PARTITION=`/sbin/blkid -l -o device $DEVICE -t LABEL=config-2`
+        if [[ $? == 0 ]]; then
+          log "Existing configdrive found on ${DEVICE} at ${EXISTING_PARTITION}"
+          ISO_PARTITION=$EXISTING_PARTITION
+        else
+          # Create small partition at the end of the device
+          log "Adding configdrive partition to $DEVICE"
+          parted -a optimal -s -- $DEVICE mkpart primary ext2 -64MiB -0 || fail "creating configdrive on ${DEVICE}"
+
+          # Find partition we just created
+          # Dump all partitions, ignore empty ones, then get the last partition ID
+          ISO_PARTITION=`sfdisk --dump $DEVICE | grep -v ' 0,' | tail -n1 | awk '{print $1}'` || fail "finding ISO partition created on ${DEVICE}"
+        fi
+
+
+That means that if it has not found a partition with the label **config-2**.
+it will create a small (64Mb) primary partition at the end of the device. 
+Depending of your partition schema (if it not ordered) it can override your
+data. That happens when you select automatic partition when installing 
+Ubuntu (on the *qcow2* image), in that situation Ubuntu installer creates 
+a *sda1* partition for `/boot` and a extended partition *sda5* as PV for 
+the rest of the LVs/FS, this is the structure of the qcow2 image disk::
+
+        # fdisk -l /dev/nbd0
+
+        Disk /dev/nbd0: 10.7 GB, 10737418240 bytes
+        255 heads, 63 sectors/track, 1305 cylinders, total 20971520 sectors
+        Units = sectors of 1 * 512 = 512 bytes
+        Sector size (logical/physical): 512 bytes / 512 bytes
+        I/O size (minimum/optimal): 512 bytes / 512 bytes
+        Disk identifier: 0x000c475b
+
+             Device Boot      Start         End      Blocks   Id  System
+        /dev/nbd0p1   *        2048      499711      248832   83  Linux
+        /dev/nbd0p2          501758    20969471    10233857    5  Extended
+        /dev/nbd0p5          501760    20969471    10233856   8e  Linux LVM
+
+When is image is dumped on the physical disk, `copy_configdrive_to_disk.sh 
+<https://github.com/openstack/ironic-python-agent/blob/master/ironic_python_agent/shell/copy_configdrive_to_disk.sh>`_::
+will overwrite the partition `sda5`, so be careful.
