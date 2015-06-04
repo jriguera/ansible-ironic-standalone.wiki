@@ -1,0 +1,169 @@
+Markdown and reStructuredText
+=============================
+GitHub supports several lightweight markup languages for documentation;
+the most popular ones (generally, not just at GitHub) are **Markdown**
+and **reStructuredText**.  Markdown is sometimes considered easier to
+use, and is often preferred when the purpose is simply to generate HTML.
+On the other hand, reStructuredText is more extensible and powerful,
+with native support (not just embedded HTML) for tables, as well as
+things like automatic generation of tables of contents.
+
+Unless you are embedding text into a programming language (especially
+Python doc comments, for which purpose reStructuredText was originally
+developed) you will probably choose to use Markdown for a small document
+(like this Gist once was).  But as you add more sections and features, you may
+decide that you want the power of reStructuredText.  To avoid having to
+convert all of your Markdown formatting when that happens, use this Gist
+as a guide to the markup syntax common to Markdown and reStructuredText.
+
+By using only the common subset shared by these two lightweight markup
+languages (largely from Setext, which inspired both of them) for your
+documents, you can eliminate the need for conversion.  Even if you also
+use features that are specific to one or the other, using the common
+subset wherever possible allows for painless cut & paste between them.
+
+Another advantage of restricting yourself to the common subset described
+here is that the resulting source is more likely to be parsed the same way
+by different Markdown processors, which may handle some details like
+indentation slightly differently.
+
+If you have already used Markdown-specific syntax, or you just don't
+want to limit yourself to the (admittedly very limited) intersection of
+functionality in the subset, you can use **Pandoc** to convert Markdown
+into reStructuredText - the online converter at
+<http://johnmacfarlane.net/pandoc/try> is handy if you don't happen to
+have Haskell installed.  (In fact, you may find the extended Markdown
+supported by Pandoc adds enough functionality that you don't need to use
+reStructuredText at all - at least, once you get Haskell and Pandoc
+installed.)
+
+
+The Common Denominator
+======================
+The basics of text formatting are common to both, a blank line (it may
+contain spaces or tabs, but nothing else) is used to separate paragraphs
+and everything within a paragraph "flows" and is wrapped to the display
+width.  Be sure to avoid initial indentation (either of an entire
+paragraph or just the first line) for normal text, as indentation is
+significant to both Markdown and reStructuredText, but in different
+ways.
+
+When writing text, you should try to wrap source lines to 72
+characters - but only when initially entering them - avoid re-wrapping
+text when you edit it later, to limit the number of "insignificant
+changes" in your version control system (you *are* using one, right?!).
+Feel free to use two spaces after the period at the end of a sentence
+(or not) if that is useful for your text editor - I'm looking at you,
+Emacs - since multiple spaces are treated the same as a single space.
+Similarly, multiple blank lines are treated just like one blank line;
+you may want to use multiple blank lines at the end of a section.
+
+
+Font Faces - Emphasis and Examples
+----------------------------------
+Within paragraphs, inline markup provides basic formatting to add
+emphasis to particular words or phrases, most commonly by making them
+*italic* or **bold** (depending on the font, italics are often rendered
+with an oblique face instead).  In technical writing, ``monospaced
+text`` may be used to highlight program or function names, or for very
+short snippets of code.
+
+As with many types of formatting, Markdown provides multiple ways of
+specifying font faces, one of which is also used by reStructuredText:
+italics are marked with one asterisk (``*``) and bold face with two.  There
+must be whitespace or other punctuation before the leading asterisks,
+and after the trailing ones; furthermore there must be no space between
+the asterisks and the text being emphasized.  Although Markdown supports
+nesting bold and italic, reStructuredText does not (this is one of the
+rare cases where Markdown is more powerful, as there is no way to
+represent bold italics in reStructuredText).
+
+Monospaced text is marked with two backquotes "``" instead of asterisks;
+no bold or italic is possible within it (asterisks just represent
+themselves), although in some contexts, code syntax highlighting may be
+applied.  Note that in monospaced text, multiple spaces are *not*
+collapsed, but are preserved; however, flow and wrapping *do* occur, and
+any number of spaces may be replaced by a line break.  Markdown allows
+monospaced text within bold or italic sections, but not vice versa -
+reStructuredText allows neither.  In summary, the common inline markup
+is the following::
+
+    Mark *italic text* with one asterisk, **bold text** with two.
+    For ``monospaced text``, use two "backquotes" instead.
+
+Mark *italic text* with one asterisk, **bold text** with two.
+For ``monospaced text``, use two "backquotes" instead.
+
+-----
+
+(Markdown allows a single backquote to indicate monospaced text, however
+double backquotes ar better, since they allow for embedded backquotes
+and are required for reStructuredText.)
+
+
+Escaping Markup
+---------------
+Sometimes you may want to use markup characters just as themselves,
+without any special interpretation.  Within double backquotes used to mark
+monospaced text (or in code blocks as described below), markup characters
+are not treated specially, but in other contexts, you must precede markup
+characters with a backslash (\\) to escape them (this applies to the
+backslash character as well)::
+
+    \*This\* is not *italic* - \\My Pictures\\ is a Windows folder
+
+\*This\* is not *italic* - \\My Pictures\\ is a Windows folder
+
+-----
+
+While reStructuredText will treat a backslash before any non-whitespace
+character as an escape, Markdown only treats backslash as an escape when
+it precedes one of the following characters:
+
+* \\   backslash
+* \`   backtick
+* \*   asterisk
+* \_   underscore
+* \{}  curly braces
+* \[]  square brackets
+* \()  parentheses
+* \#   hash mark
+* \+   plus sign
+* \-   minus sign (hyphen)
+* \.   dot
+* \!   exclamation mark
+
+For compatibility, only use backslash before one of these characters, and
+be sure to escape any backslashes that you want to appear in the output.
+
+
+Code or Console Example Blocks
+------------------------------
+If you have example code or console text that you want to appear with
+all line breaks and relative indentation preserved, in a monospaced text
+block, there is no common format for Markdown and reStructuredText, but
+you can combine the formatting for both of them by ending one paragraph
+with a double colon ``::`` (for reStructuredText) and indenting the next
+one by four or more spaces (for Markdown) to make it appear in
+monospaced font without flow or word-wrapping::
+
+    A normal paragraph ending with ``::`` will flow and be word-wrapped::
+
+        If the next paragraph is indented by four or more spaces, it will be monospaced text, without flow (or even wrapping in some non-print cases.)
+
+        You can have multiple paragraphs like this, as long as they
+        are all indented by the same amount.
+
+A normal paragraph ending with ``::`` will flow and be word-wrapped::
+
+    If the next paragraph is indented by four or more spaces, it will be monospaced text, without flow (or even wrapping in some non-print cases.)
+
+    You can have multiple paragraphs like this, as long as they
+    are all indented by the same amount.
+
+-----
+
+(We cheat a little bit here, Markdown does not interpret the
+double-colon, but displays it as-is, whereas reStructuredText displays
+just a single colon, but this is not too noticeable or annoying, as long
+as you remember to use the double colon in your source.)
