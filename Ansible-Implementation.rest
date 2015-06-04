@@ -19,7 +19,7 @@ Nginx (HTTP server). Monit is just in charge of controling the processes, so you
 can also skip it. 
 
 It is important to explain that this implementation is not ready to use iPXE 
-protocol, Nginx is used because of the driver **agent_ipmitool**, it needs an HTTP 
+protocol, Nginx is used because of the driver *agent_ipmitool*, it needs an HTTP 
 server to provide the images to the IPA (Ironic Python Agent). Of course, setup 
 iPXE should not be difficult, feel free to create a PR and if you do not want 
 to use the driver *agent_ipmitool* you can skip the Ngnix role and its parameters.
