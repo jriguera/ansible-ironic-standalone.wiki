@@ -1,7 +1,7 @@
 The implementation was made in Ansible as a set of roles that are located in 
 this repository. Ansible is just the way to put some glue between all the
 components. The code is following the convention described in the
-`Readme <https://github.com/jriguera/ansible-ironic-standalone/blob/master/roles/README.md>`_
+[Readme](https://github.com/jriguera/ansible-ironic-standalone/blob/master/roles/README.md)
 file. These are the roles which have been created:
 
  - ``roles/mysql`` to setup a MySQL server and create the databases.
