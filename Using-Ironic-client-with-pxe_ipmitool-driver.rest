@@ -97,9 +97,9 @@ defining the IPMI settings::
         IPMI=10.0.0.2
         # Define the new server on the chassis using the driver pxe_ipmitool
         ironic node-create -c $CHASSIS -n $NAME -d pxe_ipmitool \
-        -i ipmi_address=$IPMI -i ipmi_username=ADMIN -i ipmi_password=ADMIN \
-        -i deploy_kernel=file:///var/lib/ironic/images/ubuntu-deploy-ramdisk.kernel" \
-        -i deploy_ramdisk=file:///var/lib/ironic/images/ubuntu-deploy-ramdisk.initramfs
+              -i ipmi_address=$IPMI -i ipmi_username=ADMIN -i ipmi_password=ADMIN \
+              -i deploy_kernel=file:///var/lib/ironic/images/ubuntu-deploy-ramdisk.kernel" \
+              -i deploy_ramdisk=file:///var/lib/ironic/images/ubuntu-deploy-ramdisk.initramfs
         +--------------+-----------------------------------------------------------------------------------+
         | Property     | Value                                                                             |
         +--------------+-----------------------------------------------------------------------------------+
