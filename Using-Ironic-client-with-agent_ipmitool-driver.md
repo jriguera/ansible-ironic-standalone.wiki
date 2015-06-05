@@ -61,3 +61,11 @@ will boot using the IPA and they will contact with Ironic to inform it about the
 new baremetal hosts, then the user can perform actions against each one, 
 without having to define it. But in the following examples we are not going to 
 use that approach, we are going to define the baremetal host manually.
+
+
+## Process
+
+
+
+---------------------------------------------------------------------------------------
+Ironic IPA deploy sequence image from https://journal.paul.querna.org/articles/2014/07/02/putting-teeth-in-our-public-cloud/
