@@ -130,7 +130,7 @@ ironic port-create -n $UUID -a $MAC
 +-----------+--------------------------------------+
 ```
 
-Now it's time to define the final image to install on the baremetal server:
+Now it's time to define the final image to install on the baremetal host:
 
 ```shell
 # Ironic needs the checksum of the image
@@ -209,3 +209,7 @@ there are a kernel and a ramdisk parameters defined. That is not a problem,
 because the images were created using the Image building tools for OpenStack and 
 those are not whole disk images. If you want to deploy whole disk images, is
 better using the ``agent_ipmitool`` driver.
+
+
+----------------------------------------------------------------------------------
+Ironic PXE deploy sequence image from https://journal.paul.querna.org/articles/2014/07/02/putting-teeth-in-our-public-cloud/
