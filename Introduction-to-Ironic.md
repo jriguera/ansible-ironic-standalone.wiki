@@ -50,6 +50,7 @@ Ironic is an OpenStack project with those components:
   as MySQL.
 
 ![Ironic deployment architecture](https://github.com/jriguera/ansible-ironic-standalone/blob/master/doc/deployment_architecture.png)
+[@deployment_architecture]
 
 Ironic can make use of other OpenStack components like *keystone* (Identity)
 to control authority of the clients and allow/deny the use of the API,
@@ -67,3 +68,6 @@ not make use of those components because, it assumes:
 * The images are saved on the Ironic server, on local disk, and are available to
   other servers by HTTP when using Ironic Python Agent driver (IPA) or by TFTP 
   when using PXE with the default driver (by Ironic-Conductor).
+
+
+[@deployment_architecture]: Image from: http://docs.openstack.org/developer/ironic/deploy/user-guide.html
