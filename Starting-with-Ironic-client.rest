@@ -69,5 +69,6 @@ and it is in charge of installing the final *image* on the server. The differenc
 between those drivers is in the way they use the ramdisk image ...
 
 
-----------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
 Ironic Objects Model Image taken from the 18th page of http://www.slideshare.net/enigmadragon/ironic
