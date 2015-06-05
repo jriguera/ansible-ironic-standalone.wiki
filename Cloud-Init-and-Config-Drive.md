@@ -99,7 +99,7 @@ based on [Glean](https://github.com/openstack-infra/glean).
 
 To support also the new approach for network configuration you have to 
 create a new file ``network_info.json`` on the same folders as the metadata
-file, with this content (remember to define the variables!)::
+file, with this content (remember to define the variables!):
 
 ```json
 {
