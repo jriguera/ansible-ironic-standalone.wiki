@@ -1,56 +1,63 @@
 This section shows howto use Ironic from a client prespective, by using 
 the Ironic command line client and the server deployed using the Ansible 
 playbook/roles provided. If you want to run the Ironic client on the server,
-please install the latest python-ironicclient package (use at least version 0.5.0).
+please install the latest *python-ironicclient* package (use at least version 0.5.0).
 At the time of this writing, it is not availabe on the official repo, so you
-have to install it using pip::
+have to install it using pip:
 
-  sudo apt-get install python-pip
-  sudo pip install python-ironicclient
+```shell
+sudo apt-get install python-pip
+sudo pip install python-ironicclient
+```
 
 Now we can see how the client works, but first we have to define the URL of the 
 Ironic-API server where the client needs connect to, the best way is do it by
-using environmet variables::
+using environment variables:
 
+```shell
   export IRONIC_URL=http://localhost:6385/
   export OS_AUTH_TOKEN=" "
+```
 
 Because there is no Identity service running (*keystone*) the variable 
-*OS_AUTH_TOKEN* contains a fake token to allow ironic client to operate,
-so let's list the available drivers::
+OS_AUTH_TOKEN contains a fake token to allow ironic client to operate,
+so let's list the available drivers:
 
-  ironic driver-list
-  +---------------------+----------------+
-  | Supported driver(s) | Active host(s) |
-  +---------------------+----------------+
-  | agent_ipmitool      | ironic         |
-  | pxe_ipmitool        | ironic         |
-  +---------------------+----------------+
-
+```shell
+ironic driver-list
++---------------------+----------------+
+| Supported driver(s) | Active host(s) |
++---------------------+----------------+
+| agent_ipmitool      | ironic         |
+| pxe_ipmitool        | ironic         |
++---------------------+----------------+
+```
 
 There are two available drivers which are explained below, but first let's see 
-how to create a chassis::
+how to create a chassis:
 
-  ironic chassis-create -d "My test chassis" -e location=dogo -e env=test
-  +-------------+-----------------------------------------+
-  | Property    | Value                                   |
-  +-------------+-----------------------------------------+
-  | uuid        | 1eb3951f-2406-4cf1-b4a1-115e90a65480    |
-  | description | My test chassis                         |
-  | extra       | {u'location': u'dogo', u'env': u'test'} |
-  +-------------+-----------------------------------------+
-  ironic chassis-list
-  +--------------------------------------+-------------------+
-  | UUID                                 | Description       |
-  +--------------------------------------+-------------------+
-  | 1eb3951f-2406-4cf1-b4a1-115e90a65480 | My test chassis   |
-  +--------------------------------------+-------------------+
+```shell
+ironic chassis-create -d "My test chassis" -e location=dogo -e env=test
++-------------+-----------------------------------------+
+| Property    | Value                                   |
++-------------+-----------------------------------------+
+| uuid        | 1eb3951f-2406-4cf1-b4a1-115e90a65480    |
+| description | My test chassis                         |
+| extra       | {u'location': u'dogo', u'env': u'test'} |
++-------------+-----------------------------------------+
+ironic chassis-list
++--------------------------------------+-------------------+
+| UUID                                 | Description       |
++--------------------------------------+-------------------+
+| 1eb3951f-2406-4cf1-b4a1-115e90a65480 | My test chassis   |
++--------------------------------------+-------------------+
+```
 
 A chassis is a logical composition of baremetal servers and you can define and 
-assign some variables to it. As we know now that the infrastruture is working 
+assign some variables to it. As we know now that the infrastructure is working 
 properly, it is time to review the Ironic object model:
 
-.. image:: https://github.com/jriguera/ansible-ironic-standalone/blob/master/doc/ironic-model.jpg
+![Ironic Model](https://github.com/jriguera/ansible-ironic-standalone/blob/master/doc/ironic-model.jpg)
 
 There are Chassis, Nodes, Drivers and Ports. Nodes can be part of one Chassis,
 a Node has Drivers and Ports. A port is an object to associate one or more
