@@ -67,3 +67,7 @@ boot the baremetal server and a final *image* to install the operating system
 on it. Ironic issues the baremetal server to boot with the *deploy_ramdisk* image 
 and it is in charge of installing the final *image* on the server. The difference 
 between those drivers is in the way they use the ramdisk image ...
+
+
+----------------------------------------------------------------------------------
+Ironic Objects Model Image taken from the 18th page of http://www.slideshare.net/enigmadragon/ironic
