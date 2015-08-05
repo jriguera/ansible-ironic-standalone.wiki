@@ -78,7 +78,7 @@ It will create a ramdisk image file ``ubuntu-deploy-ramdisk.initramfs`` and a
 kernel ``ubuntu-deploy-ramdisk.kernel``.
 
 To operate with those images, copy all the generated files to the folder 
-``/var/lib/ironic/images/`` (have a look at ``ironic/ironic_pxe_images_path``) 
+``/var/lib/ironic/http/deploy/`` (have a look at ``ironic/ironic_pxe_images_path``) 
 on the Ironic server.
 
 
@@ -100,8 +100,8 @@ IPMI=10.0.0.2
 # Define the new server on the chassis using the driver pxe_ipmitool
 ironic node-create -c $CHASSIS -n $NAME -d pxe_ipmitool \
       -i ipmi_address=$IPMI -i ipmi_username=ADMIN -i ipmi_password=ADMIN \
-      -i deploy_kernel=file:///var/lib/ironic/images/ubuntu-deploy-ramdisk.kernel \
-      -i deploy_ramdisk=file:///var/lib/ironic/images/ubuntu-deploy-ramdisk.initramfs
+      -i deploy_kernel=file:///var/lib/ironic/http/deploy/ubuntu-deploy-ramdisk.kernel \
+      -i deploy_ramdisk=file:///var/lib/ironic/http/deploy/ubuntu-deploy-ramdisk.initramfs
 +--------------+-----------------------------------------------------------------------------------+
 | Property     | Value                                                                             |
 +--------------+-----------------------------------------------------------------------------------+
@@ -134,12 +134,12 @@ Now it's time to define the final image to install on the baremetal host:
 
 ```shell
 # Ironic needs the checksum of the image
-MD5=$(md5sum /var/lib/ironic/images/ubuntu.qcow2 | cut -d' ' -f 1)
+MD5=$(md5sum /var/lib/ironic/http/images/ubuntu.qcow2 | cut -d' ' -f 1)
 # Define the image to install on the server
 ironic node-update $UUID add \
-       instance_info/image_source=file:///var/lib/ironic/images/ubuntu.qcow2 \
-       instance_info/kernel=file:///var/lib/ironic/images/ubuntu.vmlinuz \
-       instance_info/ramdisk=file:///var/lib/ironic/images/ubuntu.initrd \
+       instance_info/image_source=file:///var/lib/ironic/http/images/ubuntu.qcow2 \
+       instance_info/kernel=file:///var/lib/ironic/http/images/ubuntu.vmlinuz \
+       instance_info/ramdisk=file:///var/lib/ironic/http/images/ubuntu.initrd \
        instance_info/root_gb=10 \
        instance_info/image_checksum=$MD5
 +------------------------+------------------------------------------------------------------------+
