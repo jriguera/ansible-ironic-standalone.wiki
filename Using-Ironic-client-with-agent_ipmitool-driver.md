@@ -93,8 +93,8 @@ ironic node-create -c $CHASSIS -n $NAME
        -i ipmi_address=$IPMI \
        -i ipmi_username=ADMIN \
        -i ipmi_password=ADMIN \
-       -i deploy_kernel=file:///var/lib/ironic/images/coreos_production_pxe.vmlinuz \
-       -i deploy_ramdisk=file:///var/lib/ironic/images/coreos_production_pxe_image-oem.cpio.gz
+       -i deploy_kernel=file:///var/lib/ironic/http/deploy/coreos_production_pxe.vmlinuz \
+       -i deploy_ramdisk=file:///var/lib/ironic/http/deploy/coreos_production_pxe_image-oem.cpio.gz
 +--------------+-----------------------------------------------------------------+
 | Property     | Value                                                           |
 +--------------+-----------------------------------------------------------------+
@@ -133,7 +133,7 @@ To see all available images, go to: http://IRONIC-API-SERVER:80/
 # Ironic needs the MD5 checksum of the image to check that it is not corrupted during the copy process
 MD5=45e1ecce11c3c7d6e40baba8e91eadef
 # Define the final image to deploy on the server
-ironic node-update $UUID  add instance_info/image_source=http://xx.xxx.xx.xxx/trusty.qcow2 instance_info/image_checksum=$MD5
+ironic node-update $UUID  add instance_info/image_source=http://xx.xxx.xx.xxx/images/trusty.qcow2 instance_info/image_checksum=$MD5
 +------------------------+------------------------------------------------------------------+
 | Property               | Value                                                            |
 +------------------------+------------------------------------------------------------------+
@@ -252,12 +252,12 @@ ironic node-show test1
 | driver_internal_info   | {u'is_whole_disk_image': True}                                           |
 | chassis_uuid           | 0cdaf66c-3d51-40fa-ba00-57dfdc9e5666                                     |
 | instance_info          | {u'image_checksum': u'45e1ecce11c3c7d6e40baba8e91eadef', u'image_url':   |
-|                        | u'http://xx.xxx.xx.xxx/trusty.qcow2', u'configdrive': u'H4sICJqTcVUC/3Rt |
+|                        | u'http://xx.xxx.xx.xxx/images/trusty.qcow2', u'configdrive': u'H4sICJqTc |
 
 ...
 
 |                        | AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwl+n/AK6TUGsA |
-|                        | AAYA', u'image_source': u'http://xx.xxx.xx.xxx/trusty.qcow2'}            |
+|                        | AAYA', u'image_source': u'http://xx.xxx.xx.xxx/images/trusty.qcow2'}     |
 +------------------------+--------------------------------------------------------------------------+
 ```
 
