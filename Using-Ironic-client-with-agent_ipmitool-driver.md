@@ -5,7 +5,7 @@ wiki https://wiki.openstack.org/wiki/Ironic-python-agent .
 
 The process is:
 
-0. Optionally a user can define the server manually, then Ironic will reboot 
+0. Optionally, a user can define the server manually, then Ironic will reboot 
    the server by launching IPMI commands (but, still, the user will have to 
    change the boot order to PXE manually, or by using Ironic with 
    *node-set-boot-device* command). Defining the server means creating the
@@ -57,7 +57,7 @@ API for the actions on the hardware. As you can imagine this approach is better
 than other drivers which only exports the disks.
 
 Other important difference is the way that the deploy image is available to
-the baremetal hosts. In this case, by default, the PXE server should provide 
+the baremetal hosts. In the step 0, by default, the PXE server should provide 
 always the IPA (Coreos) ramdisk/kernel images, in that way the baremetal servers 
 will boot using the IPA and they will contact with Ironic to inform it about the 
 new baremetal hosts, then the user can perform actions against each one, 
