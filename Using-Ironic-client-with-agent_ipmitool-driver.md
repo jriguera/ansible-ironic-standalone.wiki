@@ -5,22 +5,24 @@ wiki https://wiki.openstack.org/wiki/Ironic-python-agent .
 
 The process is:
 
-1. Ironic reboots the server by issuing ipmi commands (using ipmitool) 
-   to boot from the network using PXE.
-2. It creates the PXE boot configuration for the target baremetal server on 
-   the Ironic-Conductor host: ramdisk, kernel and other boot parameters, using 
-   the *deploy_ramdisk* and *deploy_kernel* images.
-3. Ironic-Conductor keeps waiting for the ramdisk operating system and running
-   the Ironic Python Agent, IPA.
-4. When the ramdisk kernel is running, it notifies Ironic-API and it keeps
-   waiting for the driver information.
-5. Ironic-API sends all the required actions and the image URL to IPA. After
+0. Optionally a user can define the server manually, then Ironic will reboot 
+   the server by launching IPMI commands (but, still, the user will have to 
+   change the boot order to PXE manually, or by using Ironic with 
+   *node-set-boot-device* command). Defining the server means creating the
+   PXE boot configuration for the target baremetal server on the Ironic-Conductor 
+   host: ramdisk, kernel and other boot parameters, using the *deploy_ramdisk* 
+   and *deploy_kernel* images. Otherwise, you can setup the PXE server to always
+   offer the ramdisk kernel to all discovered servers, then Ironic 
+   will discover the new baremetal server and it will be ready to use.
+1. The server boots using PXE protocol and loads the ramdisk kernel with the IPA,
+   it notifies Ironic-API and it keeps waiting for the driver information.
+2. Ironic-API sends all the required actions and the image URL to IPA. After
    writing the image, if a Config-Drive was provided, IPA will create another
    partition with a especial label to save that information.
-6. When the dump is done, it will reboot the server and notify Ironic. 
-7. Ironic-Conductor changes the PXE boot configuration order via IPMI to boot 
+3. When the dump is done, it will reboot the server and notify Ironic. 
+4. Ironic-Conductor changes the PXE boot configuration order via IPMI to boot 
    to issue the baremetal server booting directly for the first disk.
-8. When the local operating system boots on the node, due to the use of
+5. When the local operating system boots on the node, due to the use of
    Cloud-Init with Config-Drive support, it scans all the partitions to try
    to find and apply its configuration.
 
