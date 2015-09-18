@@ -57,7 +57,7 @@ API for the actions on the hardware. As you can imagine this approach is better
 than other drivers which only exports the disks.
 
 Other important difference is the way that the deploy image is available to
-the baremetal hosts. In the step 0, by default, the PXE server should provide 
+the baremetal hosts. In the first step, by default, the PXE server should provide 
 always the IPA (Coreos) ramdisk/kernel images, in that way the baremetal servers 
 will boot using the IPA and they will contact with Ironic to inform it about the 
 new baremetal hosts, then the user can perform actions against each one, 
