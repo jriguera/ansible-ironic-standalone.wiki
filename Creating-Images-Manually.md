@@ -11,6 +11,8 @@ for not to use the automatic tools for image creation are:
 
 Please have a look here: http://docs.openstack.org/image-guide/content/ch_creating_images_manually.html
 
+To see an automatic method go to: https://github.com/jriguera/packer-ironic-images
+This file is kept just for reference.
 
 Process
 -------
