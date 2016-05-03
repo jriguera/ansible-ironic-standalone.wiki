@@ -1,7 +1,7 @@
 Index
 -----
 
-![Ironic pxe deploy sequence](https://github.com/jriguera/ansible-ironic-standalone/blob/master/doc/ironic_webclient.png)
+![Ironic WebClient](https://github.com/jriguera/ansible-ironic-standalone/blob/master/doc/ironic_webclient.png)
 
 1. [Introduction to Ironic](https://github.com/jriguera/ansible-ironic-standalone/wiki/Introduction-to-Ironic)
 2. [About the Ansible Implementation](https://github.com/jriguera/ansible-ironic-standalone/wiki/Ansible-Implementation)
