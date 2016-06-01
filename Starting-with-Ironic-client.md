@@ -1,4 +1,4 @@
-This section shows howto use Ironic from a client prespective, by using 
+This section shows how to use Ironic from a client prespective, by using 
 the Ironic command line client and the server deployed using the Ansible 
 playbook/roles provided. If you want to run the Ironic client on the server,
 please install the latest *python-ironicclient* package (use at least version 0.5.0).
