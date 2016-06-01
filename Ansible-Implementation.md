@@ -11,7 +11,7 @@ file. These are the roles which have been created:
  - ``roles/nginx`` (*optional*) to setup a HTTP server to serve images (for IPA).
  - ``roles/monit`` (*optional*) to setup process control with Monit.
 
-Also, because the roles have no dependencies with others (internally an 
+Also, because the roles have no dependencies with others (internally and 
 externally) you can choose which roles to apply. For example, if you already 
 have a MySQL/RabbitMQ infrastructure (maybe because you are using OpenStak), you 
 can skip those roles and use your current environment, the same applies for 
