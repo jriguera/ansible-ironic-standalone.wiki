@@ -13,10 +13,10 @@ file. These are the roles which have been created:
 
 Also, because the roles have no dependencies with others (internally and 
 externally) you can choose which roles to apply. For example, if you already 
-have a MySQL/RabbitMQ infrastructure (maybe because you are using OpenStak), you 
-can skip those roles and use your current environment, the same applies for 
-Nginx (HTTP server). Monit is just in charge of controling the processes, so you 
-can also skip it. 
+have a MySQL/RabbitMQ infrastructure (maybe because you are already using OpenStack),
+you can skip those roles and use your current environment. The same applies to 
+Nginx (HTTP server). Monit is just in charge of controlling the processes, so you 
+can also skip it.
 
 It is important to explain that this implementation is not ready to use iPXE 
 protocol, Nginx is used because of the driver *agent_ipmitool*, it needs an HTTP 
